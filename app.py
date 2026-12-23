@@ -10,5 +10,6 @@ page = st.navigation([
     st.Page(home, title="Home", default=True),
     st.Page("pages/planning.py", title="Planning"),
     st.Page("pages/injuries.py", title="Injuries"),
+    st.Page("pages/activities.py", title="Activities"),
 ])
 page.run()
