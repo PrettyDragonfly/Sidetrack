@@ -56,3 +56,54 @@ def update_session(session_id, status, day):
 
 def delete_session(session_id):
     execute("DELETE FROM planned_sessions WHERE id = ?", (session_id,))
+
+
+def create_injury_tables():
+    execute("""
+        CREATE TABLE IF NOT EXISTS injuries (
+            id INTEGER PRIMARY KEY,
+            location TEXT NOT NULL,
+            description TEXT,
+            start_date TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'active'
+        )
+    """)
+    execute("""
+        CREATE TABLE IF NOT EXISTS symptoms (
+            id INTEGER PRIMARY KEY,
+            injury_id INTEGER NOT NULL REFERENCES injuries(id),
+            date TEXT NOT NULL,
+            moment TEXT NOT NULL,
+            pain INTEGER NOT NULL,
+            stiffness INTEGER NOT NULL,
+            swelling INTEGER NOT NULL,
+            notes TEXT
+        )
+    """)
+
+
+def add_injury(location, description, start_date):
+    execute(
+        "INSERT INTO injuries (location, description, start_date) VALUES (?, ?, ?)",
+        (location, description, start_date),
+    )
+
+
+def get_injuries():
+    return execute("SELECT * FROM injuries ORDER BY start_date DESC")
+
+
+def add_symptom(injury_id, day, moment, pain, stiffness, swelling, notes):
+    execute(
+        """INSERT INTO symptoms
+        (injury_id, date, moment, pain, stiffness, swelling, notes)
+        VALUES (?, ?, ?, ?, ?, ?, ?)""",
+        (injury_id, day, moment, pain, stiffness, swelling, notes),
+    )
+
+
+def get_symptoms(injury_id):
+    return execute(
+        "SELECT * FROM symptoms WHERE injury_id = ? ORDER BY date, id",
+        (injury_id,),
+    )
