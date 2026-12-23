@@ -1,13 +1,15 @@
 from datetime import date, time, timedelta
 
-import pandas as pd
 import streamlit as st
 
-from rebound.database import create_tables, get_connection
+from rebound import database as db
 
 SPORTS = ["Cheerleading", "Running", "Swimming", "Strength", "Rest / Rehab"]
+STATUSES = ["planned", "done", "moved", "adapted", "skipped"]
+COLUMNS = ["date", "start_time", "end_time", "sport", "status", "focus",
+           "target_distance_m", "target_pace", "notes"]
 
-create_tables()
+db.create_tables()
 st.title("Planning")
 
 with st.form("add_session", clear_on_submit=True):
@@ -25,37 +27,42 @@ if submitted:
     if end <= start:
         st.error("End time must be after start time.")
     else:
-        conn = get_connection()
-        with conn:
-            conn.execute(
-                """INSERT INTO planned_sessions
-                (date, start_time, end_time, sport, focus,
-                 target_distance_m, target_pace, notes)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-                (day.isoformat(), start.strftime("%H:%M"), end.strftime("%H:%M"),
-                 sport, focus, distance or None, pace, notes),
-            )
-        conn.close()
+        db.add_session(day.isoformat(), start.strftime("%H:%M"),
+                       end.strftime("%H:%M"), sport, focus,
+                       distance or None, pace, notes)
         st.success("Session added.")
 
 st.subheader("Week")
 selected = st.date_input("Show week of", date.today(), format="DD/MM/YYYY")
 monday = selected - timedelta(days=selected.weekday())
 sunday = monday + timedelta(days=6)
+sessions = db.get_sessions(monday.isoformat(), sunday.isoformat())
 
-conn = get_connection()
-sessions = pd.read_sql_query(
-    """SELECT date, start_time, end_time, sport, focus,
-              target_distance_m, target_pace, notes
-       FROM planned_sessions
-       WHERE date BETWEEN ? AND ?
-       ORDER BY date, start_time""",
-    conn,
-    params=(monday.isoformat(), sunday.isoformat()),
-)
-conn.close()
-
-if sessions.empty:
+if not sessions:
     st.info("No session planned this week.")
-else:
-    st.dataframe(sessions, hide_index=True)
+    st.stop()
+
+st.dataframe(sessions, column_order=COLUMNS, hide_index=True)
+
+st.subheader("Update a session")
+by_id = {s["id"]: s for s in sessions}
+session_id = st.selectbox(
+    "Session", list(by_id),
+    format_func=lambda i: f"{by_id[i]['date']} {by_id[i]['start_time']} - {by_id[i]['sport']}",
+)
+current = by_id[session_id]
+
+new_status = st.selectbox("Status", STATUSES,
+                          index=STATUSES.index(current["status"]),
+                          key=f"status_{session_id}")
+new_day = st.date_input("New date", date.fromisoformat(current["date"]),
+                        format="DD/MM/YYYY", key=f"date_{session_id}")
+
+if st.button("Save changes"):
+    db.update_session(session_id, new_status, new_day.isoformat())
+    st.rerun()
+
+confirm = st.checkbox("I want to delete this session", key=f"del_{session_id}")
+if st.button("Delete", disabled=not confirm):
+    db.delete_session(session_id)
+    st.rerun()
