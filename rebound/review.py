@@ -46,3 +46,13 @@ def summarize(planned, done):
         }
         for sport in sports
     ]
+
+
+SPORT_NOTES = {"indoor_cardio": "Cardio"}
+
+
+def describe(garmin_sport):
+    label = GARMIN_SPORTS.get(garmin_sport)
+    if label is None:
+        label = (garmin_sport or "Other").replace("_", " ").title()
+    return label, SPORT_NOTES.get(garmin_sport, "")
