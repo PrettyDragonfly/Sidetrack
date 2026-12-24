@@ -4,7 +4,7 @@ import streamlit as st
 
 from rebound import database as db
 
-SPORTS = ["Cheerleading", "Running", "Swimming", "Strength", "Rest / Rehab"]
+SPORTS = ["Cheerleading", "Running", "Swimming", "Strength", "Skiing", "Rest / Rehab"]
 STATUSES = ["planned", "done", "moved", "adapted", "skipped"]
 COLUMNS = ["date", "start_time", "end_time", "sport", "status", "focus",
            "target_distance_m", "target_pace", "notes"]
