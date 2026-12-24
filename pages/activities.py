@@ -3,6 +3,7 @@ import subprocess
 import streamlit as st
 
 from rebound import garmin
+from rebound.review import describe
 
 st.title("Activities")
 
@@ -23,7 +24,7 @@ activities = garmin.get_activities()
 rows = [
     {
         "date": a["start_time"][:16],
-        "sport": a["sport"],
+        "sport": describe(a["sport"])[0],
         "name": a["name"],
         "minutes": round((a["duration_s"] or 0) / 60),
         "km": round((a["distance_m"] or 0) / 1000, 2),
