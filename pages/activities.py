@@ -6,9 +6,6 @@ from rebound import garmin
 
 st.title("Activities")
 
-previous = garmin.last_sync()
-st.caption(f"Last sync: {previous:%d/%m/%Y}" if previous else "Never synced.")
-
 if st.button("Sync with Garmin"):
     try:
         count = garmin.sync()
@@ -18,6 +15,9 @@ if st.button("Sync with Garmin"):
         st.code(error.stderr[-1000:])
     except subprocess.TimeoutExpired:
         st.error("Garmin took too long to answer. Try again later.")
+
+previous = garmin.last_sync()
+st.caption(f"Last sync: {previous:%d/%m/%Y}" if previous else "Never synced.")
 
 activities = garmin.get_activities()
 rows = [
