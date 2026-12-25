@@ -31,6 +31,28 @@ injury_id = st.selectbox(
     format_func=lambda i: f"{injuries[i]['location']} ({injuries[i]['start_date']})",
 )
 
+current = injuries[injury_id]
+
+with st.expander("Edit injury"):
+    with st.form(f"edit_injury_{injury_id}"):
+        new_location = st.text_input("Location", current["location"])
+        new_description = st.text_area("Description", current["description"])
+        new_start = st.date_input(
+            "Start date", date.fromisoformat(current["start_date"]),
+            format="DD/MM/YYYY",
+        )
+        new_status = st.selectbox(
+            "Status", ["active", "resolved"],
+            index=["active", "resolved"].index(current["status"]),
+        )
+        if st.form_submit_button("Save changes"):
+            if new_location.strip():
+                db.update_injury(injury_id, new_location.strip(), new_description,
+                                 new_start.isoformat(), new_status)
+                st.rerun()
+            else:
+                st.error("Location is required.")
+
 st.subheader("Log symptoms")
 with st.form("add_symptom", clear_on_submit=True):
     day = st.date_input("Date", date.today(), format="DD/MM/YYYY")

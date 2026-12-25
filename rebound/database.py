@@ -107,3 +107,12 @@ def get_symptoms(injury_id):
         "SELECT * FROM symptoms WHERE injury_id = ? ORDER BY date, id",
         (injury_id,),
     )
+
+
+def update_injury(injury_id, location, description, start_date, status):
+    execute(
+        """UPDATE injuries
+        SET location = ?, description = ?, start_date = ?, status = ?
+        WHERE id = ?""",
+        (location, description, start_date, status, injury_id),
+    )
