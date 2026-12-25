@@ -17,8 +17,13 @@ sport = st.selectbox("Sport", SPORTS)
 
 with st.form("add_session", clear_on_submit=True):
     day = st.date_input("Date", date.today(), format="DD/MM/YYYY")
-    start = st.time_input("Start", time(18, 0))
-    end = st.time_input("End", time(19, 0))
+    if sport == "Cheerleading":
+        default_start, default_end = time(19, 0), time(21, 30)
+    else:
+        default_start, default_end = time(13, 0), time(15, 0)
+
+    start = st.time_input("Start", default_start, key=f"start_{sport}")
+    end = st.time_input("End", default_end, key=f"end_{sport}")
 
     focus, distance, pace = "", 0, ""
     if sport in ["Strength", "Running"]:
