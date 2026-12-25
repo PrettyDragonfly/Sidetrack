@@ -1,1 +1,78 @@
-# REBOUND
+<div align="center">
+
+# 🌿 Rebound 🌸
+
+**A personal multisport training and rehab tracker, complementing Garmin Connect.**
+
+![Python](https://img.shields.io/badge/Python-3.12%2B-7FAFC4)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-E58F95)
+![SQLite](https://img.shields.io/badge/SQLite-local-B093C4)
+![Status](https://img.shields.io/badge/status-in%20development-8DB580)
+
+</div>
+
+---
+
+## 💡 Why
+
+Garmin records what I do. Rebound adds what I planned and how my body feels:
+cheerleading, running, swimming, strength, hiking, skiing and rehab in one place.
+
+## ✨ Features
+
+| | Page | What it does |
+|---|---|---|
+| 🏠 | **Dashboard** | Weekly sessions, time, distances and latest pain, week by week |
+| 🗓️ | **Planning** | Plan sessions, with fields adapted to each sport |
+| ✅ | **Review** | Planned vs done, matched with Garmin activities |
+| 🏃‍♀️ | **Activities** | Sync from Garmin Connect, only recent data after the first run |
+| 🩹 | **Injuries** | Symptom log, pain chart, edit or resolve an injury |
+
+## 🚀 Getting started
+
+Requirements: Python 3.12+ and a Garmin Connect account. Commands are for macOS.
+
+```bash
+git clone https://github.com/PrettyDragonfly/Rebound.git
+cd Rebound
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 🔑 Garmin API key
+
+Create a [Personal API Key](https://connect.garmin.com/app/settings/personalApiToken), then run the first line, paste the key, and run the rest:
+
+```bash
+read -s "KEY?Garmin API key: "
+```
+
+```bash
+mkdir -p ~/.config/garmin
+printf '%s' "$KEY" > ~/.config/garmin/connect-personal-api-key
+chmod 600 ~/.config/garmin/connect-personal-api-key
+unset KEY
+```
+
+### ▶️ Run
+
+```bash
+source .venv/bin/activate
+streamlit run app.py
+```
+
+## 📖 How to use it
+
+1. Open **Activities** and click **Sync with Garmin** (history starts on 1 March 2026, see `rebound/garmin.py`).
+2. Plan your week in **Planning**.
+3. Log how you feel in **Injuries**.
+4. Compare in **Review** and check your **Dashboard**.
+
+## 🔒 Privacy
+
+Data stays in a local SQLite file (`data/`), ignored by Git. The API key lives outside the project.
+
+---
+
+*Personal project. Not affiliated with Garmin. Not a medical tool.*
