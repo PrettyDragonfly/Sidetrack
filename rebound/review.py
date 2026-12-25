@@ -14,6 +14,7 @@ GARMIN_SPORTS = {
     "resort_skiing": "Skiing",
     "mobility": "Rest / Rehab",
     "pilates": "Rest / Rehab",
+    "hiking": "Hiking",
 }
 
 

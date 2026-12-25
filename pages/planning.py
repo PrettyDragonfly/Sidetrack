@@ -4,7 +4,8 @@ import streamlit as st
 
 from rebound import database as db
 
-SPORTS = ["Cheerleading", "Running", "Swimming", "Strength", "Skiing", "Rest / Rehab"]
+SPORTS = ["Cheerleading", "Running", "Swimming", "Strength", "Hiking",
+          "Skiing", "Rest / Rehab"]
 STATUSES = ["planned", "done", "moved", "adapted", "skipped"]
 COLUMNS = ["date", "start_time", "end_time", "sport", "status", "focus",
            "target_distance_m", "target_pace", "notes"]
@@ -12,14 +13,21 @@ COLUMNS = ["date", "start_time", "end_time", "sport", "status", "focus",
 db.create_tables()
 st.title("Planning")
 
+sport = st.selectbox("Sport", SPORTS)
+
 with st.form("add_session", clear_on_submit=True):
     day = st.date_input("Date", date.today(), format="DD/MM/YYYY")
     start = st.time_input("Start", time(18, 0))
     end = st.time_input("End", time(19, 0))
-    sport = st.selectbox("Sport", SPORTS)
-    focus = st.text_input("Focus (upper body, lower body...)")
-    distance = st.number_input("Target distance (m)", min_value=0, step=100)
-    pace = st.text_input("Target pace (e.g. 6:00/km)")
+
+    focus, distance, pace = "", 0, ""
+    if sport in ["Strength", "Running"]:
+        focus = st.text_input("Focus")
+    if sport in ["Running", "Swimming", "Hiking"]:
+        distance = st.number_input("Target distance (m)", min_value=0, step=100)
+    if sport == "Running":
+        pace = st.text_input("Target pace (e.g. 6:00/km)")
+
     notes = st.text_area("Notes")
     submitted = st.form_submit_button("Add session")
 
