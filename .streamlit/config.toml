@@ -1,0 +1,12 @@
+[theme]
+base = "light"
+primaryColor = "#2F6B57"
+backgroundColor = "#FBF5E9"
+secondaryBackgroundColor = "#F3EADA"
+textColor = "#33302B"
+baseRadius = "large"
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap"
+chartCategoricalColors = ["#2F6B57", "#C9707D", "#8E6FA3", "#4F86A0", "#D69A45"]
+
+[theme.sidebar]
+backgroundColor = "#CBDDC4"
