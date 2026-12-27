@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌿 Rebound 🌸
+# 🌿 Sidetrack 🌸
 
 **A personal multisport training and rehab tracker, complementing Garmin Connect.**
 
@@ -15,7 +15,7 @@
 
 ## 💡 Why
 
-Garmin records what I do. Rebound adds what I planned and how my body feels:
+Garmin records what I do. Sidetrack adds what I planned and how my body feels:
 cheerleading, running, swimming, strength, hiking, skiing and rehab in one place.
 
 ## ✨ Features
@@ -33,8 +33,8 @@ cheerleading, running, swimming, strength, hiking, skiing and rehab in one place
 Requirements: Python 3.12+ and a Garmin Connect account. Commands are for macOS.
 
 ```bash
-git clone https://github.com/PrettyDragonfly/Rebound.git
-cd Rebound
+git clone https://github.com/PrettyDragonfly/Sidetrack.git
+cd Sidetrack
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -64,7 +64,7 @@ streamlit run app.py
 
 ## 📖 How to use it
 
-1. Open **Activities** and click **Sync with Garmin** (history starts on 1 March 2026, see `rebound/garmin.py`).
+1. Open **Activities** and click **Sync with Garmin** (history starts on 1 March 2026, see `sidetrack/garmin.py`).
 2. Plan your week in **Planning**.
 3. Log how you feel in **Injuries**.
 4. Compare in **Review** and check your **Dashboard**.

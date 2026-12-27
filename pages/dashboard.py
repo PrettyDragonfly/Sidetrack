@@ -2,8 +2,8 @@ from datetime import date, timedelta
 
 import streamlit as st
 
-from rebound import database as db
-from rebound import review
+from sidetrack import database as db
+from sidetrack import review
 
 st.session_state.setdefault("weeks_back", 0)
 
@@ -23,7 +23,7 @@ def total(group, field):
     return sum(a[field] or 0 for a in training if a["group"] == group)
 
 
-st.title("Rebound")
+st.title("Sidetrack")
 previous_col, label_col, next_col = st.columns([1, 3, 1])
 previous_col.button("Previous", icon=":material/chevron_left:",
                     on_click=move, args=(1,))

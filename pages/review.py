@@ -2,7 +2,7 @@ from datetime import date, timedelta
 
 import streamlit as st
 
-from rebound import review
+from sidetrack import review
 
 st.title("Planned vs done")
 

@@ -1,5 +1,5 @@
-from rebound import database as db
-from rebound import garmin
+from sidetrack import database as db
+from sidetrack import garmin
 
 
 def setup():

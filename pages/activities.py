@@ -2,8 +2,8 @@ import subprocess
 
 import streamlit as st
 
-from rebound import garmin
-from rebound.review import describe
+from sidetrack import garmin
+from sidetrack.review import describe
 
 st.title("Activities")
 
