@@ -1,7 +1,7 @@
 from datetime import timedelta
 
-from rebound import database as db
-from rebound import garmin
+from sidetrack import database as db
+from sidetrack import garmin
 
 GARMIN_SPORTS = {
     "fitness_equipment": "Cheerleading",

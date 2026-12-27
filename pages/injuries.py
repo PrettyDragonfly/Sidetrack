@@ -4,9 +4,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from rebound import database as db
-from rebound import injuries as tracker
-from rebound.review import GARMIN_SPORTS
+from sidetrack import database as db
+from sidetrack import injuries as tracker
+from sidetrack.review import GARMIN_SPORTS
 
 MOMENTS = ["At rest", "During activity", "After activity"]
 COLORS = ["#2F6B57", "#C9707D", "#8E6FA3", "#4F86A0", "#D69A45"]

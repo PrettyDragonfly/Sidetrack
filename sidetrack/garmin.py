@@ -4,7 +4,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-from rebound.database import execute
+from sidetrack.database import execute
 
 CLI = Path(sys.executable).parent / "gc-personal"
 FIRST_DAY = date(2026, 3, 1)

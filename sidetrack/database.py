@@ -2,7 +2,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent.parent / "data" / "rebound.db"
+DB_PATH = Path(__file__).parent.parent / "data" / "sidetrack.db"
 
 
 def execute(query, params=()):

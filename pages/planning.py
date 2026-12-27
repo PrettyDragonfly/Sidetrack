@@ -2,9 +2,9 @@ from datetime import date, time, timedelta
 
 import streamlit as st
 
-from rebound import database as db
-from rebound import review
-from rebound.week_grid import render_week
+from sidetrack import database as db
+from sidetrack import review
+from sidetrack.week_grid import render_week
 
 SPORTS = ["Cheerleading", "Running", "Swimming", "Strength", "Hiking",
           "Skiing", "Rest / Rehab"]
