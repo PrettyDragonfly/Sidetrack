@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌿 Sidetrack 🌸
+# 🌿 Sidetrack V1 🌸
 
 **A personal multisport training and rehab tracker, complementing Garmin Connect.**
 
@@ -10,6 +10,9 @@
 ![Status](https://img.shields.io/badge/status-in%20development-8DB580)
 
 </div>
+
+> [!NOTE]
+> **Version 1, work in progress.** Many improvements and features are still missing. Feedback is welcome!
 
 ---
 
@@ -30,19 +33,34 @@ cheerleading, running, swimming, strength, hiking, skiing and rehab in one place
 
 ## 🚀 Getting started
 
-Requirements: Python 3.12+ and a Garmin Connect account. Commands are for macOS.
+Requirements: Python 3.12+ and a Garmin Connect account.
+
+### 1. Install
 
 ```bash
-git clone https://github.com/PrettyDragonfly/Sidetrack.git
-cd Sidetrack
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/PrettyDragonfly/sidetrack.git
+cd sidetrack
 ```
 
-### 🔑 Garmin API key
+**macOS**
 
-Create a [Personal API Key](https://connect.garmin.com/app/settings/personalApiToken), then run the first line, paste the key, and run the rest:
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+**Windows (PowerShell)**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+### 2. 🔑 Add your Garmin API key
+
+Create a [Personal API Key](https://connect.garmin.com/app/settings/personalApiToken). Save it in the file below, with nothing else in it. Never put it inside the project folder.
+
+**macOS** (paste the key when asked, then run the other lines)
 
 ```bash
 read -s "KEY?Garmin API key: "
@@ -55,11 +73,26 @@ chmod 600 ~/.config/garmin/connect-personal-api-key
 unset KEY
 ```
 
-### ▶️ Run
+**Windows (PowerShell)** (paste the key in Notepad, then save)
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.config\garmin"
+New-Item -ItemType File -Force "$HOME\.config\garmin\connect-personal-api-key"
+notepad "$HOME\.config\garmin\connect-personal-api-key"
+```
+
+### 3. ▶️ Run
+
+**macOS**
 
 ```bash
-source .venv/bin/activate
-streamlit run app.py
+.venv/bin/python -m streamlit run app.py
+```
+
+**Windows (PowerShell)**
+
+```powershell
+.venv\Scripts\python -m streamlit run app.py
 ```
 
 ## 📖 How to use it
