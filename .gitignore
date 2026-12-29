@@ -5,3 +5,4 @@ __pycache__/
 *api-key*
 .streamlit/secrets.toml
 data/
+.idea/
